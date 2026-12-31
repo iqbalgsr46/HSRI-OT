@@ -1,0 +1,116 @@
+name: Build Android APK (HSRI OT)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Test & Build HSRI-OT.apk (arm64-v8a)
+    runs-on: ubuntu-latest
+
+    env:
+      ANDROID_NDK_VERSION: "27.3.13750724"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Rust stable + Android target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Cache Rust cargo builds
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "src-tauri -> target"
+
+      - name: Install Linux system libraries for Tauri check/tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            pkg-config \
+            libssl-dev
+
+      - name: Setup Android SDK & NDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-37.0 build-tools;35.0.0 ndk;27.3.13750724"
+
+      - name: Set NDK_HOME
+        run: |
+          echo "NDK_HOME=${ANDROID_HOME}/ndk/${ANDROID_NDK_VERSION}" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=${ANDROID_HOME}/ndk/${ANDROID_NDK_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Install frontend dependencies & verify build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Run Rust unit tests
+        working-directory: src-tauri
+        run: cargo test --lib
+
+      - name: Ensure gradlew is executable
+        run: chmod +x src-tauri/gen/android/gradlew
+
+      - name: Build release APK (arm64-v8a)
+        run: npx tauri android build --apk --target aarch64
+
+      - name: Stage HSRI-OT.apk
+        run: |
+          APK_PATH="src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk"
+          test -f "$APK_PATH"
+          cp "$APK_PATH" HSRI-OT.apk
+          ls -lh HSRI-OT.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HSRI-OT-apk
+          path: HSRI-OT.apk
+          retention-days: 90
+
+      - name: Publish tagged GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: HSRI-OT.apk
+          generate_release_notes: true
+
+      - name: Update latest downloadable GitHub Release
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "HSRI OT — Build Terbaru (APK Android)"
+          body: |
+            Unduh **`HSRI-OT.apk`** di bagian **Assets** di bawah ini lalu pasang di HP Android (`arm64-v8a`, Android 7.0+).
+
+            - Otomatis dibangun oleh GitHub Actions dari commit `${{ github.sha }}`.
+            - Menggunakan Rust + Tauri v2 + `rust_xlsxwriter` (100% offline-first).
+            - Ditandatangani dengan debug keystore bawaan Android untuk instalasi pribadi (sideload).
+          files: HSRI-OT.apk
+          make_latest: "true"

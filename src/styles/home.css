@@ -1,0 +1,440 @@
+/* =========================================================================
+   HOME (BERANDA) — Refined Living Dark Emerald Aurora + Wallet Pocket Depth
+   ========================================================================= */
+.home-aurora {
+  padding-bottom: 0;
+  gap: 16px;
+}
+
+.home-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.home-profile-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink-primary);
+  font-family: inherit;
+  min-width: 0;
+}
+
+.home-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 25%, rgba(121, 228, 193, 0.28) 0%, rgba(8, 30, 26, 0.86) 72%);
+  box-shadow:
+    inset 0 1px 0 rgba(210, 255, 240, 0.28),
+    inset 0 0 0 1px rgba(121, 228, 193, 0.14);
+  color: #e6fff7;
+  font-size: 13px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.home-greet {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.home-greet small {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(235, 246, 242, 0.68);
+  line-height: 1.2;
+}
+
+.home-greet strong {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+/* Balance display with soft atmospheric glow */
+.home-balance-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0 2px;
+}
+
+.home-bal-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(235, 246, 242, 0.7);
+}
+
+.home-eye-btn {
+  border: none;
+  background: transparent;
+  padding: 2px;
+  color: rgba(235, 246, 242, 0.66);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color 160ms ease, transform 140ms ease;
+}
+
+.home-eye-btn:active {
+  transform: scale(0.9);
+  color: #ffffff;
+}
+
+.home-bal-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.home-bal-value {
+  font-size: clamp(33px, 9.6vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: #f6faf8;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  text-shadow: 0 8px 32px rgba(96, 232, 200, 0.22);
+}
+
+.home-bal-cur {
+  font-size: 0.5em;
+  font-weight: 400;
+  color: rgba(236, 246, 242, 0.72);
+  margin-right: 1px;
+}
+
+.home-delta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.home-delta-pill.is-live {
+  background: rgba(121, 228, 193, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(190, 255, 236, 0.26),
+    inset 0 0 0 1px rgba(121, 228, 193, 0.2);
+  color: var(--mint-pill-ink);
+}
+
+.home-delta-pill.is-idle {
+  background: rgba(8, 28, 25, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  color: rgba(226, 240, 236, 0.66);
+  font-weight: 500;
+}
+
+.home-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--mint);
+  animation: home-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes home-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.42; transform: scale(0.84); }
+}
+
+/* Layered translucent wallet cards tucked softly behind curved obsidian pocket */
+.home-card-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.glass-card-back {
+  width: 86%;
+  height: 40px;
+  padding: 0 18px 6px;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(118deg, rgba(110, 224, 198, 0.14) 0%, rgba(14, 62, 56, 0.56) 44%, rgba(8, 34, 30, 0.42) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(210, 255, 242, 0.24),
+    inset 1px 0 0 rgba(170, 245, 224, 0.09),
+    inset -1px 0 0 rgba(170, 245, 224, 0.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: -10px;
+}
+
+.gcard-dots {
+  display: inline-flex;
+  align-items: center;
+}
+
+.gdot-a,
+.gdot-b {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.gdot-a {
+  background: #e94b7d;
+}
+
+.gdot-b {
+  background: #7ae8c4;
+  margin-left: -4px;
+  mix-blend-mode: screen;
+}
+
+.glass-card-front {
+  width: 97%;
+  height: 58px;
+  padding: 0 20px 14px;
+  border-radius: 22px 22px 0 0;
+  border: none;
+  background: linear-gradient(116deg, rgba(138, 240, 214, 0.19) 0%, rgba(18, 72, 65, 0.68) 46%, rgba(8, 32, 28, 0.72) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(218, 255, 245, 0.28),
+    inset 1px 0 0 rgba(170, 245, 224, 0.1),
+    inset -1px 0 0 rgba(170, 245, 224, 0.1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--ink-primary);
+  transition: transform 240ms var(--ease-spring), filter 180ms ease;
+}
+
+.glass-card-front:active {
+  transform: translate3d(0, 3px, 0);
+  filter: brightness(1.08);
+}
+
+.gcard-brand {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(244, 250, 248, 0.94);
+}
+
+.gcard-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(218, 240, 234, 0.74);
+}
+
+/* Curved sheet tucks smoothly over the bottom lip of the front card */
+.home-sheet {
+  margin-top: -14px;
+  box-shadow:
+    0 -14px 36px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.075);
+}
+
+/* 4 Tactile Squircle Pill Action Buttons */
+.home-actions-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+  padding: 6px 0 4px;
+}
+
+.home-circle-action {
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.circle-action-ring {
+  width: 100%;
+  height: 54px;
+  border-radius: 27px;
+  border: none;
+  background:
+    radial-gradient(80% 70% at 50% 0%, rgba(121, 228, 193, 0.07) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, rgba(25, 32, 30, 0.86) 0%, rgba(12, 16, 15, 0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.19),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  color: #f4f8f6;
+  display: grid;
+  place-items: center;
+  transition: background 180ms ease, transform 200ms var(--ease-spring), box-shadow 180ms ease;
+}
+
+.home-circle-action:active .circle-action-ring {
+  transform: scale(0.92);
+  background: rgba(121, 228, 193, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(180, 255, 232, 0.36),
+    inset 0 0 0 1px rgba(121, 228, 193, 0.24);
+}
+
+.circle-action-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(244, 248, 246, 0.88);
+  white-space: nowrap;
+}
+
+.home-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* Soft tinted icon circles inside Beranda rows */
+.row-ico.tint {
+  background: rgba(121, 228, 193, 0.11);
+  color: var(--mint);
+  box-shadow: inset 0 1px 0 rgba(190, 255, 236, 0.16);
+}
+
+.row-ico.amber {
+  background: rgba(227, 167, 125, 0.13);
+  color: #f2c4a2;
+  box-shadow: inset 0 1px 0 rgba(242, 196, 162, 0.16);
+}
+
+/* Subtle inline live share micro-bar in Rincian penghasilan */
+.home-earn-row {
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+
+.home-mini-bar {
+  display: block;
+  width: 100%;
+  max-width: 116px;
+  height: 3px;
+  margin-top: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.home-mini-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2d8e7d 0%, #64d9b8 100%);
+  transition: width 460ms var(--ease-out);
+}
+
+.home-mini-bar > span.mint {
+  background: #8ff2d2;
+}
+
+.home-mini-bar > span.soft {
+  background: #dafdf3;
+}
+
+.row-val.is-zero {
+  color: rgba(152, 166, 162, 0.56);
+  font-weight: 500;
+}
+
+.row-val.mint {
+  color: var(--mint-pill-ink);
+}
+
+/* Seed jump banner (harmonized icon card style) */
+.home-seed-banner {
+  border: none;
+  background: linear-gradient(115deg, rgba(121, 228, 193, 0.09) 0%, rgba(18, 32, 29, 0.88) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(180, 255, 232, 0.2),
+    inset 0 0 0 1px rgba(121, 228, 193, 0.14);
+  border-radius: 22px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink-primary);
+  transition: transform var(--dur-press) var(--ease-out), background 180ms ease;
+}
+
+.home-seed-banner:active {
+  transform: scale(0.985);
+}
+
+.home-seed-cta {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--ink-dark);
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.home-mini-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(121, 228, 193, 0.14);
+  color: var(--mint-pill-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-live-dot,
+  .home-mini-bar > span {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

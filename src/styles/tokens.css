@@ -1,0 +1,48 @@
+:root {
+  /* Dark Emerald Aurora Fintech Palette — cloned strictly from reference */
+  --bg-obsidian: #060a09;
+  --bg-sheet: #090e0d;
+  --surface-card: #101514;
+  --surface-card-2: #161c1b;
+  --surface-icon: #1d2422;
+  --surface-glass: rgba(255, 255, 255, 0.13);
+  --surface-pill: rgba(255, 255, 255, 0.06);
+
+  --line-subtle: rgba(255, 255, 255, 0.06);
+  --line-mid: rgba(255, 255, 255, 0.1);
+  --line-bright: rgba(255, 255, 255, 0.16);
+
+  --ink-primary: #f4f8f6;
+  --ink-secondary: #98a39f;
+  --ink-muted: #6e7a76;
+  --ink-dark: #071512;
+
+  /* Exact Mint / Seafoam Emerald Accents */
+  --mint: #79e4c1;
+  --mint-soft: #b3f2dd;
+  --mint-line: #8eefcf;
+  --mint-pill-bg: rgba(86, 212, 174, 0.16);
+  --mint-pill-ink: #84e8c8;
+  --teal-deep: #0b3c36;
+  --teal-glow: #29c2af;
+
+  --danger-bg: rgba(220, 68, 86, 0.16);
+  --danger-ink: #f79aa5;
+
+  /* Authentic PT HSRI Excel weekend/holiday tones (used strictly in Excel/calendar semantics) */
+  --xl-sat: #8fbc8f;
+  --xl-hol: #e3a77d;
+
+  /* Unified 60fps Motion Physics Tokens */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --dur-press: 160ms;
+  --dur-fade: 240ms;
+  --dur-tab: 340ms;
+  --dur-sheet-in: 420ms;
+  --dur-sheet-out: 260ms;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}

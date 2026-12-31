@@ -1,0 +1,610 @@
+/* =========================================================================
+   AUTH SCREEN (LOGIN / REGISTER)
+   Cloned editorial ink aesthetic matching Onboarding 1:1
+   Pastel atmospheric mesh, Fraunces Variable serif, zero unwanted strokes
+   ========================================================================= */
+
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  overflow: hidden;
+  background: #f2f3f7;
+  display: flex;
+  justify-content: center;
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-overlay.is-exiting {
+  opacity: 0;
+  transform: scale(1.035) translate3d(0, -10px, 0);
+  pointer-events: none;
+}
+
+.auth-overlay.from-transition {
+  animation: auth-reveal 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes auth-reveal {
+  from {
+    transform: scale(0.985) translate3d(0, 10px, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.auth-shell {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Pastel mesh gradients cross-fading smoothly between Login & Register */
+.auth-bg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-bg-layer.bg-login {
+  background:
+    radial-gradient(88% 58% at 6% 12%, #f5e9cb 0%, rgba(245, 233, 203, 0) 68%),
+    radial-gradient(76% 56% at 95% 8%, #cbe8f4 0%, rgba(203, 232, 244, 0) 66%),
+    #f1f2f6;
+}
+
+.auth-bg-layer.bg-register {
+  background:
+    radial-gradient(84% 58% at 10% 8%, #b9eae8 0%, rgba(185, 234, 232, 0) 68%),
+    radial-gradient(80% 54% at 94% 16%, #e4def7 0%, rgba(228, 222, 247, 0) 66%),
+    radial-gradient(70% 48% at 88% 88%, #cbe8f4 0%, rgba(203, 232, 244, 0) 66%),
+    #f1f2f6;
+}
+
+.auth-bg-layer.active {
+  opacity: 1;
+}
+
+/* Top header: Onboarding-matched ultra-thin 2-segment bar + subtle brand row */
+.auth-top {
+  position: relative;
+  z-index: 5;
+  padding: calc(18px + var(--safe-top)) 20px 6px;
+}
+
+.auth-progress {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.auth-seg-btn {
+  border: none;
+  background: transparent;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.auth-seg-track {
+  display: block;
+  width: 100%;
+  height: 1.75px;
+  border-radius: 999px;
+  background: rgba(24, 26, 29, 0.22);
+  overflow: hidden;
+  position: relative;
+}
+
+.auth-seg-fill {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: #17191c;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.auth-seg-btn.is-active .auth-seg-fill,
+.auth-seg-btn.is-done .auth-seg-fill {
+  transform: scaleX(1);
+}
+
+.auth-seg-btn.is-done .auth-seg-track {
+  background: rgba(24, 26, 29, 0.42);
+}
+
+.auth-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 2px;
+}
+
+.auth-brand-tag {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(28, 30, 32, 0.56);
+}
+
+.auth-info-link {
+  border: none;
+  background: transparent;
+  padding: 4px 0;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1c1e20;
+  opacity: 0.72;
+  cursor: pointer;
+  transition: opacity 160ms ease;
+}
+
+.auth-info-link:active {
+  opacity: 0.45;
+}
+
+/* Horizontal 2-pane track */
+.auth-viewport {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+}
+
+.auth-track {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+  transform: translate3d(0%, 0, 0);
+  transition: transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-track.is-register {
+  transform: translate3d(-50%, 0, 0);
+}
+
+.auth-pane {
+  width: 50%;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.auth-pane-inner {
+  min-height: 100%;
+  padding: 12px 26px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-title {
+  margin: 0;
+  font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 72;
+  font-size: clamp(40px, 11vw, 50px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #1c1e20;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-body {
+  margin: 0;
+  max-width: 318px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.48;
+  letter-spacing: -0.01em;
+  color: #25282e;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) 50ms,
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1) 50ms;
+}
+
+.auth-body strong {
+  font-weight: 600;
+  color: #141619;
+}
+
+.auth-form-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1) 90ms,
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 90ms;
+}
+
+.auth-pane.is-active .auth-title,
+.auth-pane.is-active .auth-body,
+.auth-pane.is-active .auth-form-block {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-label {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(28, 30, 32, 0.56);
+  padding-left: 4px;
+}
+
+/* Zero-stroke soft frosted input */
+.auth-input {
+  width: 100%;
+  height: 54px;
+  padding: 0 18px;
+  border: none;
+  outline: none;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #141619;
+  transition:
+    background 200ms ease,
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms ease;
+}
+
+.auth-input::placeholder {
+  font-weight: 500;
+  color: rgba(28, 30, 32, 0.38);
+}
+
+.auth-input:focus {
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(17, 19, 22, 0.08);
+}
+
+.auth-input-compact {
+  height: 48px;
+  font-size: 14.5px;
+}
+
+/* Saved accounts selector (zero border/stroke) */
+.auth-account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-account-card {
+  width: 100%;
+  padding: 13px 15px;
+  border: none;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 200ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-account-card:active {
+  transform: scale(0.985);
+}
+
+.auth-account-card.is-selected {
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(17, 19, 22, 0.07);
+}
+
+.auth-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(23, 25, 28, 0.09);
+  color: #1c1e20;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  display: grid;
+  place-items: center;
+  transition: background 220ms ease, color 220ms ease;
+}
+
+.auth-account-card.is-selected .auth-avatar {
+  background: #060708;
+  color: #d8ff4f;
+}
+
+.auth-acc-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.auth-acc-text strong {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #141619;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.auth-acc-text small {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(28, 30, 32, 0.56);
+}
+
+.auth-check {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(23, 25, 28, 0.07);
+  color: transparent;
+  display: grid;
+  place-items: center;
+  transition: background 220ms ease, color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(0.88);
+}
+
+.auth-account-card.is-selected .auth-check {
+  background: #060708;
+  color: #ffffff;
+  transform: scale(1);
+}
+
+/* Zero-stroke Yayasan & Kontrak selector pills */
+.auth-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.auth-form-spacious {
+  gap: 22px;
+  padding-top: 6px;
+}
+
+.auth-chip-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.auth-chip-lg {
+  height: 52px;
+  border-radius: 18px;
+  font-size: 14px;
+}
+
+.auth-chip {
+  height: 46px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #1c1e20;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms ease,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.auth-chip:active {
+  transform: scale(0.95);
+}
+
+.auth-chip.is-selected {
+  background: #060708;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(6, 7, 8, 0.16);
+}
+
+/* Smooth reveal for custom Yayasan input */
+.auth-custom-wrap {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translate3d(0, -6px, 0);
+  transition:
+    max-height 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms ease,
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  margin-top: 0;
+}
+
+.auth-custom-wrap.is-open {
+  max-height: 64px;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  margin-top: 4px;
+}
+
+.auth-error {
+  margin: 0;
+  padding-left: 4px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #c81658;
+}
+
+.auth-empty-note {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.62);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: rgba(28, 30, 32, 0.66);
+}
+
+.auth-footnote {
+  margin: auto 0 0;
+  padding: 8px 4px 2px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgba(28, 30, 32, 0.48);
+}
+
+/* Bottom CTA row — identical geometry & weight to Onboarding footer */
+.auth-footer {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 26px calc(24px + var(--safe-bottom));
+}
+
+.auth-primary-btn {
+  flex: 1.32;
+  height: 58px;
+  border: none;
+  border-radius: 999px;
+  background: #060708;
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
+}
+
+.auth-primary-btn:active {
+  transform: scale(0.96);
+  background: #1c1f24;
+}
+
+.auth-primary-btn:disabled {
+  opacity: 0.68;
+}
+
+.auth-btn-label {
+  display: inline-block;
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-btn-label.is-swap {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+}
+
+.auth-side-link {
+  flex: 0.84;
+  border: none;
+  background: transparent;
+  padding: 4px 0;
+  text-align: left;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.34;
+  color: #2f333a;
+  cursor: pointer;
+}
+
+.auth-side-link strong {
+  font-weight: 600;
+  color: #111316;
+  display: block;
+}
+
+.auth-side-link:active {
+  opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-overlay,
+  .auth-bg-layer,
+  .auth-seg-fill,
+  .auth-track,
+  .auth-title,
+  .auth-body,
+  .auth-form-block,
+  .auth-chip,
+  .auth-custom-wrap,
+  .auth-primary-btn,
+  .auth-btn-label {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}

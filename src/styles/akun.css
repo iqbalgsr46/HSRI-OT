@@ -1,0 +1,272 @@
+/* =========================================================================
+   AKUN & SETELAN — Dark Emerald Aurora + Specular Glass Form Cards
+   Zero unstyled buttons, generous safe padding, soft mint toggles
+   ========================================================================= */
+.ak-aurora {
+  padding-bottom: 20px;
+}
+
+.ak-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ak-page-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f6faf8;
+}
+
+.ak-badge-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(86, 212, 174, 0.16);
+  box-shadow: inset 0 1px 0 rgba(160, 250, 224, 0.2);
+  color: var(--mint-pill-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ak-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(16, 48, 43, 0.56) 0%, rgba(10, 24, 22, 0.66) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(200, 255, 240, 0.18),
+    inset 0 0 0 1px rgba(190, 250, 232, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.ak-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: rgba(7, 21, 18, 0.78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: var(--mint);
+  font-size: 15px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ak-prof-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ak-prof-meta strong {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #f6faf8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ak-prof-meta small {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(218, 240, 234, 0.68);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ak-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ak-card {
+  background: linear-gradient(180deg, rgba(20, 26, 25, 0.92) 0%, rgba(14, 19, 18, 0.94) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.075),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.045);
+  border-radius: 22px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.ak-card-head h2 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+.ak-card-head p {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.ak-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ak-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ak-field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  padding-left: 2px;
+}
+
+.ak-field input,
+.ak-field select {
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+  border: none;
+  outline: none;
+  border-radius: 14px;
+  background: #171e1d;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  color-scheme: dark;
+  transition: box-shadow 180ms ease, background 180ms ease;
+}
+
+.ak-field input::placeholder {
+  color: var(--ink-muted);
+}
+
+.ak-field input:focus,
+.ak-field select:focus {
+  background-color: #1b2422;
+  box-shadow: inset 0 0 0 1px rgba(121, 228, 193, 0.48);
+}
+
+.ak-field select {
+  line-height: 44px;
+  padding: 0 6px 0 13px;
+  border-right: 12px solid transparent;
+  background-color: #171e1d;
+  cursor: pointer;
+}
+
+/* Clean pill toggles */
+.ak-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 0;
+}
+
+.ak-toggle-row strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.ak-toggle-row span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.ak-switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.ak-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.ak-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+
+.ak-slider::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #f4f8f6;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms ease;
+}
+
+.ak-switch input:checked + .ak-slider {
+  background: var(--mint);
+}
+
+.ak-switch input:checked + .ak-slider::before {
+  transform: translateX(20px);
+  background: var(--ink-dark);
+}
+
+.ak-hol-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ak-hol-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ak-hol-row strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.ak-hol-row span {
+  font-size: 11px;
+  color: var(--ink-muted);
+}

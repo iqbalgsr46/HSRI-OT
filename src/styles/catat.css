@@ -1,0 +1,787 @@
+/* =========================================================================
+   STATISTIK & CATAT — Emerald Aurora Area Chart + Hatched Pill Distribution
+   ========================================================================= */
+.stat-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stat-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f6faf8;
+}
+
+.stat-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 4-slot translucent segmented pill switcher (GPU-safe specular frosted glass) */
+.stat-seg-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(7, 22, 20, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  position: relative;
+  z-index: 2;
+}
+
+.stat-seg-btn {
+  border: none;
+  height: 36px;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(226, 240, 236, 0.72);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  transition: background 200ms ease, color 180ms ease, box-shadow 200ms ease;
+}
+
+.stat-seg-btn.active {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Stat Hero + SVG Area Chart */
+.stat-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 12px;
+}
+
+.stat-hero-val-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.stat-hero-val {
+  font-size: clamp(28px, 8vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #f6faf8;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+.stat-hero-cur {
+  font-size: 0.56em;
+  font-weight: 400;
+  color: rgba(235, 246, 242, 0.72);
+}
+
+.stat-delta {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mint-pill-ink);
+}
+
+.stat-chart-wrap {
+  width: 100%;
+  cursor: pointer;
+}
+
+.stat-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* Dark overview sheet */
+.stat-sheet {
+  padding-top: 18px;
+}
+
+.stat-overview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stat-ov-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.stat-ov-title {
+  margin: 1px 0 0;
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+.stat-period-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--surface-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.stat-period-arrow {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-secondary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.stat-period-arrow svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* 4-Segment Solid Mint + Diagonal Hatched Rounded Bar (exact reference clone) */
+.stat-dist-bar {
+  display: flex;
+  gap: 5px;
+  height: 18px;
+  width: 100%;
+}
+
+.dist-seg {
+  height: 100%;
+  border-radius: 999px;
+  min-width: 14px;
+}
+
+.dist-seg.mint,
+.dist-dot.mint {
+  background: var(--mint);
+}
+
+.dist-seg.mint-soft,
+.dist-dot.mint-soft {
+  background: var(--mint-soft);
+}
+
+.dist-seg.hatch-light,
+.dist-dot.hatch-light {
+  background: repeating-linear-gradient(
+    -45deg,
+    #a5aeab 0px,
+    #a5aeab 2.5px,
+    #666f6c 2.5px,
+    #666f6c 5px
+  );
+}
+
+.dist-seg.hatch-dark,
+.dist-dot.hatch-dark {
+  background: repeating-linear-gradient(
+    -45deg,
+    #525957 0px,
+    #525957 2.5px,
+    #252a28 2.5px,
+    #252a28 5px
+  );
+}
+
+.stat-dist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 2px 2px 4px;
+}
+
+.stat-dist-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.dist-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.dist-label {
+  flex: 1;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.dist-val {
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+/* Clean Interactive Overtime Table (replaces auto/bulk-fill cheat card) */
+.ot-table-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ot-table-hint {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.ot-table-card {
+  gap: 0;
+}
+
+.ot-thead,
+.ot-tr,
+.ot-tfoot {
+  display: grid;
+  grid-template-columns: 1.3fr 0.68fr 0.82fr 0.56fr 1fr;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+}
+
+.ot-thead {
+  height: 36px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ot-tr {
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-press) var(--ease-out);
+}
+
+.ot-tr:active {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.ot-tr.saturday {
+  background: rgba(143, 188, 143, 0.055);
+}
+
+.ot-tr.sunday,
+.ot-tr.holiday {
+  background: rgba(227, 167, 125, 0.06);
+}
+
+.ot-tr.today {
+  background: rgba(121, 228, 193, 0.08);
+  box-shadow: inset 2px 0 0 var(--mint);
+}
+
+.ot-tbody {
+  max-height: 396px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ot-c-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.ot-c-date strong {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.ot-c-date small {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.ot-day-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
+.ot-day-dot.sat { background: var(--xl-sat); }
+.ot-day-dot.hol { background: var(--xl-hol); }
+.ot-day-dot.today { background: var(--mint); }
+
+.ot-c-center {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ot-c-right {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ot-shift-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.ot-shift-tag.present { color: var(--ink-primary); }
+.ot-shift-tag.absent { color: #f2c4a2; }
+
+.ot-jam-val {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mint-pill-ink);
+}
+
+.ot-muted {
+  color: rgba(140, 154, 150, 0.45);
+}
+
+.ot-upah-val {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.ot-tfoot {
+  height: 44px;
+  background: rgba(121, 228, 193, 0.06);
+  border-top: 1px solid rgba(121, 228, 193, 0.16);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.ot-tfoot .ot-jam-val,
+.ot-tfoot .ot-upah-val {
+  color: var(--mint);
+}
+
+.ot-empty-row {
+  padding: 18px 14px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Clean realtime 7-column calendar (Sen–Min) */
+.cal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding-top: 6px;
+}
+
+.cal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cal-head-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cal-range-text {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.cal-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cal-today-chip {
+  height: 30px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(121, 228, 193, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(121, 228, 193, 0.28);
+  color: var(--mint-pill-ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out), background 180ms ease;
+}
+
+.cal-today-chip:active {
+  transform: scale(0.94);
+  background: rgba(121, 228, 193, 0.22);
+}
+
+.cal-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--surface-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+}
+
+.cal-nav-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-secondary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color 160ms ease, transform var(--dur-press) var(--ease-out);
+}
+
+.cal-nav-btn:active {
+  color: var(--ink-primary);
+  transform: scale(0.9);
+}
+
+.cal-nav-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.cal-card {
+  border-radius: 22px;
+  background: linear-gradient(180deg, #101615 0%, #0b100f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.075),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.045);
+  padding: 14px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cal-realtime-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 6px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cal-live-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.cal-live-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 999px;
+  background: var(--mint);
+  box-shadow: 0 0 8px rgba(121, 228, 193, 0.72);
+}
+
+.cal-cycle-tag {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 2px 0 0;
+  text-align: center;
+}
+
+.cal-weekdays span {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+
+.cal-weekdays span.is-sat {
+  color: #8cb8e0;
+}
+
+.cal-weekdays span.is-sun {
+  color: #f48c8c;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px 2px;
+}
+
+.cal-cell {
+  border: none;
+  border-radius: 13px;
+  background: transparent;
+  padding: 3px 1px 4px;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1px;
+  font-family: inherit;
+  color: #edf3f0;
+  cursor: pointer;
+  transition: background var(--dur-press) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+
+.cal-cell:active:not(.is-outside) {
+  background: rgba(255, 255, 255, 0.06);
+  transform: scale(0.93);
+}
+
+.cal-cell.is-outside {
+  pointer-events: none;
+  cursor: default;
+  opacity: 0.25;
+}
+
+.cal-month-tag {
+  height: 10px;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 10px;
+  color: var(--ink-muted);
+}
+
+.cal-cell.is-today .cal-month-tag {
+  color: var(--mint);
+}
+
+.cal-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #eef4f2;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.cal-cell.is-sat .cal-num {
+  color: #8cb8e0;
+}
+
+.cal-cell.is-sun .cal-num,
+.cal-cell.is-holiday .cal-num {
+  color: #f48c8c;
+}
+
+.cal-cell.is-holiday .cal-num {
+  background: rgba(244, 140, 140, 0.14);
+  font-weight: 600;
+}
+
+.cal-cell.is-outside .cal-num {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.cal-cell.is-today .cal-num {
+  background: var(--mint);
+  color: var(--ink-dark);
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(121, 228, 193, 0.34);
+}
+
+.cal-cell.has-ot:not(.is-today) .cal-num {
+  font-weight: 600;
+}
+
+.cal-meta {
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal-ot-txt {
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--mint-pill-ink);
+}
+
+.cal-abs-txt {
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  color: #f2c4a2;
+}
+
+.cal-status-dot {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 999px;
+}
+
+.cal-status-dot.present {
+  background: rgba(121, 228, 193, 0.65);
+}
+
+.cal-status-dot.holiday {
+  background: rgba(244, 140, 140, 0.85);
+}
+
+/* Simple 4-color legend — zero ambiguity */
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 10px;
+  padding: 9px 6px 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.cal-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5.5px;
+  white-space: nowrap;
+}
+
+.cal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.cal-dot.work {
+  background: #d8e4e0;
+}
+
+.cal-dot.sat {
+  background: #8cb8e0;
+}
+
+.cal-dot.hol {
+  background: #f48c8c;
+}
+
+.cal-dot.today {
+  background: var(--mint);
+}
+
+/* Holiday notes inside card so red weekday dates (e.g. 5 Jan) are 100% clear */
+.cal-holiday-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 4px 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cal-holiday-row {
+  border: none;
+  width: 100%;
+  background: rgba(244, 140, 140, 0.065);
+  border-radius: 11px;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-press) var(--ease-out);
+}
+
+.cal-holiday-row:active {
+  background: rgba(244, 140, 140, 0.13);
+}
+
+.cal-holiday-date {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #f48c8c;
+  white-space: nowrap;
+  min-width: 44px;
+}
+
+.cal-holiday-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #edf3f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cal-holiday-row svg {
+  width: 13px;
+  height: 13px;
+  color: rgba(244, 140, 140, 0.65);
+  flex-shrink: 0;
+}

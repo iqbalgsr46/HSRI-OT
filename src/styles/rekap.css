@@ -1,0 +1,461 @@
+/* =========================================================================
+   REKAP & EXCEL — Calm Luminous Aurora Hero + Fluid Stacked Composition Card
+   ========================================================================= */
+.rk-aurora {
+  padding-bottom: 22px;
+  gap: 20px;
+}
+
+.rk-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rk-topbar-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rk-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(235, 246, 242, 0.66);
+}
+
+.rk-period-title {
+  margin: 0;
+  font-size: clamp(18px, 5vw, 21px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  line-height: 1.18;
+}
+
+/* Luminous floating salary hero */
+.rk-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 6px 0 4px;
+}
+
+.rk-hero-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(235, 246, 242, 0.72);
+}
+
+.rk-hero-amount {
+  font-size: clamp(36px, 10.6vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: #f6faf8;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  text-shadow: 0 8px 34px rgba(102, 232, 198, 0.22);
+}
+
+.rk-hero-cur {
+  font-size: 0.48em;
+  font-weight: 400;
+  color: rgba(235, 246, 242, 0.72);
+  margin-right: 1px;
+}
+
+.rk-status-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.rk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(8, 28, 25, 0.46);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(236, 246, 242, 0.84);
+}
+
+.rk-chip.mint {
+  background: rgba(121, 228, 193, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(190, 255, 236, 0.26),
+    inset 0 0 0 1px rgba(121, 228, 193, 0.2);
+  color: var(--mint-pill-ink);
+  font-weight: 600;
+}
+
+.rk-chip.muted {
+  color: rgba(226, 240, 236, 0.64);
+}
+
+.rk-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--mint);
+  animation: rk-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes rk-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+/* Frosted glass composition card with continuous fluid stacked bar */
+.rk-comp-card {
+  border-radius: 24px;
+  padding: 18px 18px 16px;
+  background: linear-gradient(180deg, rgba(16, 28, 25, 0.72) 0%, rgba(10, 16, 15, 0.9) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(210, 255, 242, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rk-comp-bar {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rk-bar-seg {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 480ms var(--ease-out);
+}
+
+.rk-bar-seg.pokok,
+.rk-col-dot.pokok {
+  background: linear-gradient(90deg, #2d8e7d 0%, #64d9b8 100%);
+}
+
+.rk-bar-seg.biasa,
+.rk-col-dot.biasa {
+  background: #8ff2d2;
+}
+
+.rk-bar-seg.libur,
+.rk-col-dot.libur {
+  background: #dafdf3;
+}
+
+.rk-comp-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.rk-comp-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 8px;
+}
+
+.rk-comp-col:first-child {
+  padding-left: 2px;
+}
+
+.rk-comp-col:last-child {
+  padding-right: 2px;
+}
+
+.rk-comp-col + .rk-comp-col {
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.rk-col-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.rk-col-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.rk-comp-col strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.rk-comp-col small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.rk-empty-cta {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: rgba(121, 228, 193, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(121, 228, 193, 0.16);
+  color: var(--mint-pill-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background var(--dur-press) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+
+.rk-empty-cta:active {
+  transform: scale(0.98);
+  background: rgba(121, 228, 193, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-live-dot,
+  .rk-bar-seg {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Bottom sheet sections */
+.rk-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rk-action-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rk-action-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 15px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(20, 26, 25, 0.92) 0%, rgba(14, 19, 18, 0.94) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.075),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.045);
+}
+
+.rk-ac-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rk-ac-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rk-ac-title-row strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.rk-mint-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(86, 212, 174, 0.14);
+  color: var(--mint-pill-ink);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.rk-ac-meta small {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rk-pill-cta {
+  border: none;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 140ms ease, opacity 160ms ease;
+}
+
+.rk-pill-cta:active {
+  transform: scale(0.95);
+}
+
+.rk-pill-cta.mint {
+  background: var(--mint);
+  color: var(--ink-dark);
+}
+
+.rk-pill-cta.ghost {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  color: var(--ink-primary);
+}
+
+/* Authentic PT HSRI Excel Preview (ONLY place spreadsheet grid borders appear!) */
+.excel-panel {
+  background: var(--surface-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  border-radius: 22px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: screen-enter-up 340ms var(--ease-out) both;
+}
+
+.excel-file-meta {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+}
+
+.excel-file-meta strong {
+  display: block;
+  color: var(--ink-primary);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-bottom: 2px;
+}
+
+.excel-scroll {
+  overflow-x: auto;
+  border-radius: 10px;
+  background: #ffffff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.excel-table {
+  border-collapse: collapse;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10.5px;
+  color: #000000;
+  background: #ffffff;
+  white-space: nowrap;
+}
+
+.excel-table th,
+.excel-table td {
+  border: 1px solid #374151;
+  padding: 4px 6px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.excel-table .xl-cyan { background: #00ffff; font-weight: 700; }
+.excel-table .xl-green { background: #00b050; font-weight: 700; }
+.excel-table .xl-yellow { background: #ffff00; font-weight: 700; }
+.excel-table .xl-red { background: #ff0000; color: #ffffff; font-weight: 700; }
+.excel-table .xl-sat { background: #a9d18e; }
+.excel-table .xl-hol { background: #f4b183; }
+.excel-table .xl-sticky {
+  position: sticky;
+  left: 0;
+  background: #ffffff;
+  z-index: 2;
+  font-weight: 700;
+  text-align: left;
+  border-right: 2px solid #111111;
+}
+
+.excel-sheet2-box {
+  background: rgba(8, 16, 14, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.excel-sheet2-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mint);
+  margin-bottom: 2px;
+}
+
+.excel-sheet2-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.excel-sheet2-row strong {
+  color: var(--ink-primary);
+}
+
+.excel-sheet2-row.total {
+  padding-top: 7px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.excel-sheet2-row.total strong {
+  color: var(--mint);
+}

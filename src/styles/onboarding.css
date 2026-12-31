@@ -1,0 +1,368 @@
+/* =========================================================================
+   ONBOARDING — Cloned from editorial ink references (Fraunces + pastel mesh)
+   Ultra-smooth 60fps swipe, parallax stagger, morphing gradient, zero strokes
+   ========================================================================= */
+
+.ob-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  overflow: hidden;
+  background: #f2f3f7;
+  display: flex;
+  justify-content: center;
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ob-overlay.is-exiting {
+  opacity: 0;
+  transform: scale(1.04) translate3d(0, -12px, 0);
+  pointer-events: none;
+}
+
+.ob-overlay.from-splash {
+  animation: ob-reveal 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ob-reveal {
+  from {
+    transform: scale(0.985) translate3d(0, 8px, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.ob-shell {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+/* 3 stacked atmospheric mesh gradients cross-fading smoothly */
+.ob-bg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ob-bg-layer.bg-0 {
+  background:
+    radial-gradient(88% 58% at 6% 12%, #f5e9cb 0%, rgba(245, 233, 203, 0) 68%),
+    radial-gradient(76% 56% at 95% 8%, #cbe8f4 0%, rgba(203, 232, 244, 0) 66%),
+    #f1f2f6;
+}
+
+.ob-bg-layer.bg-1 {
+  background:
+    radial-gradient(84% 58% at 10% 8%, #b9eae8 0%, rgba(185, 234, 232, 0) 68%),
+    radial-gradient(80% 56% at 90% 18%, #f3ebd3 0%, rgba(243, 235, 211, 0) 66%),
+    #f1f2f6;
+}
+
+.ob-bg-layer.bg-2 {
+  background:
+    radial-gradient(86% 60% at 8% 10%, #c6edf6 0%, rgba(198, 237, 246, 0) 68%),
+    radial-gradient(76% 52% at 92% 86%, #dbe3f5 0%, rgba(219, 227, 245, 0) 64%),
+    #f1f2f6;
+}
+
+.ob-bg-layer.active {
+  opacity: 1;
+}
+
+/* Top ultra-thin 3-segment progress bar */
+.ob-progress {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: calc(18px + var(--safe-top)) 20px 10px;
+}
+
+.ob-seg-btn {
+  border: none;
+  background: transparent;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.ob-seg-track {
+  display: block;
+  width: 100%;
+  height: 1.75px;
+  border-radius: 999px;
+  background: rgba(24, 26, 29, 0.22);
+  overflow: hidden;
+  position: relative;
+}
+
+.ob-seg-fill {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: #17191c;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ob-seg-btn.is-active .ob-seg-fill,
+.ob-seg-btn.is-done .ob-seg-fill {
+  transform: scaleX(1);
+}
+
+.ob-seg-btn.is-done .ob-seg-track {
+  background: rgba(24, 26, 29, 0.42);
+}
+
+/* Horizontal swipe viewport & track */
+.ob-viewport {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.ob-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.ob-track {
+  display: flex;
+  width: 300%;
+  height: 100%;
+  will-change: transform;
+  transform: translate3d(0%, 0, 0);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ob-track.is-dragging {
+  transition: none;
+}
+
+.ob-slide {
+  width: 33.333333%;
+  height: 100%;
+  padding: 10px 26px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Curved soft editorial serif headline (matches Risk Brave / Wise steps / Stay safe) */
+.ob-title {
+  margin: 0;
+  font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 72;
+  font-size: clamp(44px, 12.2vw, 54px);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  color: #1c1e20;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 40ms;
+}
+
+.ob-slide.is-active .ob-title {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hand-drawn editorial ink illustration stage */
+.ob-art-stage {
+  flex: 1;
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  padding: 8px 0;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.94);
+  transition:
+    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 90ms;
+}
+
+.ob-slide.is-active .ob-art-stage {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.ob-art-img {
+  width: 100%;
+  max-width: 310px;
+  max-height: 330px;
+  object-fit: contain;
+  pointer-events: none;
+  display: block;
+  will-change: transform;
+}
+
+.ob-slide.is-active .ob-art-img {
+  animation: ob-float 4.8s ease-in-out infinite;
+}
+
+.ob-slide.slide-2 .ob-art-img {
+  max-width: 325px;
+  max-height: 345px;
+}
+
+@keyframes ob-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* Left-aligned body copy with bold keyword highlight */
+.ob-body {
+  margin: 0 0 8px;
+  max-width: 315px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: #25282e;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 140ms;
+}
+
+.ob-body strong {
+  font-weight: 600;
+  color: #141619;
+}
+
+.ob-slide.is-active .ob-body {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Bottom CTA row — solid black pill button left + subtle helper link right */
+.ob-footer {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 26px calc(26px + var(--safe-bottom));
+}
+
+.ob-primary-btn {
+  flex: 1.32;
+  height: 58px;
+  border: none;
+  border-radius: 999px;
+  background: #060708;
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
+}
+
+.ob-primary-btn:active {
+  transform: scale(0.96);
+  background: #1c1f24;
+}
+
+.ob-btn-label {
+  display: inline-block;
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ob-btn-label.is-swap {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+}
+
+.ob-side-link {
+  flex: 0.82;
+  border: none;
+  background: transparent;
+  padding: 4px 0;
+  text-align: left;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.34;
+  color: #2f333a;
+  cursor: pointer;
+}
+
+.ob-side-link strong {
+  font-weight: 600;
+  color: #111316;
+  display: block;
+}
+
+.ob-side-link:active {
+  opacity: 0.65;
+}
+
+/* Smooth entrance for main app after leaving onboarding */
+.app-shell.is-entering {
+  animation: app-fade-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes app-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-overlay,
+  .ob-bg-layer,
+  .ob-seg-fill,
+  .ob-track,
+  .ob-title,
+  .ob-art-stage,
+  .ob-body,
+  .ob-primary-btn,
+  .ob-btn-label {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}
