@@ -21,7 +21,7 @@ berbasis **Rust + Tauri v2** &mdash; ringan, cepat, dan **100% offline-first**.
 
 **HSRI OT** dirancang untuk karyawan individu (1 akun) yang bekerja dengan sistem **tutup buku tanggal 25** dan membutuhkan rekap lembur yang rapi tanpa ribet mencatat manual setiap hari.
 
-Cukup isi **jam pulang** (atau balas langsung lewat notifikasi Android ala WhatsApp), maka jam lembur, estimasi gaji bulanan, dan file Excel `.xlsx` berformat HR **PT Haeng Sung Raya Indonesia (`Rekap Support`)** langsung diperbarui secara otomatis.
+Cukup isi **jam pulang** (atau balas langsung lewat notifikasi Android ala WhatsApp), maka jam lembur, estimasi gaji bulanan, dan file Excel `.xlsx` berformat laporan HR (`Rekap Support`) langsung diperbarui secara otomatis.
 
 ## Fitur Utama
 
@@ -44,12 +44,13 @@ Seluruh parameter gaji, tarif lembur, jam kerja, dan tanggal tutup buku dapat di
 | Parameter | Default | Contoh Kalkulasi |
 | --- | --- | --- |
 | **Siklus Tutup Buku** | Tanggal `25` | `26 Nov – 25 Des` masuk periode **Desember 2026** |
-| **Gaji Pokok** | `Rp 3.300.000` | Tetap per periode |
-| **OT Hari Biasa (Sen–Jum)** | `Rp 17.000 / jam` | Masuk `07:30`, mulai OT `17:00` → pulang `21:00` = **`4 jam`**, pulang `22:00` = **`5 jam`** |
-| **OT Hari Libur (Sabtu/Minggu/Libur)** | `Rp 21.000 / jam` | `(jam pulang − jam masuk) − 60 mnt istirahat` → `07:30–18:30` = **`10 jam`** |
+| **Gaji Pokok** | `Rp x.xxx.xxx` | Tetap per periode *(dapat diatur di Setelan)* |
+| **OT Hari Biasa (Sen–Jum)** | `Rp xx.xxx / jam` | Masuk `07:30`, mulai OT `17:00` → pulang `21:00` = **`4 jam`**, pulang `22:00` = **`5 jam`** |
+| **OT Hari Libur (Sabtu/Minggu/Libur)** | `Rp xx.xxx / jam` | `(jam pulang − jam masuk) − 60 mnt istirahat` → `07:30–18:30` = **`10 jam`** |
 
-> **Baseline Validasi (`KARYAWAN CONTOH` — Desember 2026):**  
-> `21.0` HK &bull; `85 jam` OT Biasa (`Rp 1.445.000`) &bull; `10 jam` OT Libur (`Rp 210.000`) &bull; Total OT `95 jam` &bull; **Total Estimasi Gaji `Rp 4.955.000`**
+> **Contoh Ringkasan Periode (`KARYAWAN CONTOH`):**  
+> `xx` HK &bull; `xx jam` OT Biasa (`Rp x.xxx.xxx`) &bull; `xx jam` OT Libur (`Rp xxx.xxx`) &bull; Total OT `xx jam` &bull; **Total Estimasi Gaji `Rp x.xxx.xxx`**  
+> *Seluruh nominal gaji dan rincian real disensor pada dokumentasi publik.*
 
 ## Unduh & Pasang APK Android
 
